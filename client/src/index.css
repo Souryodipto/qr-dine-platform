@@ -1,18 +1,53 @@
 @import "tailwindcss";
 
-/* Custom global styles */
+/* ─── Premium Design Tokens ─── */
 :root {
-  --primary: #7C3AED;
-  --primary-dark: #6D28D9;
-  --primary-light: #A78BFA;
-  --success: #10B981;
-  --warning: #F59E0B;
-  --danger: #EF4444;
-  --dark: #0F172A;
-  --dark-card: #1E293B;
-  --dark-border: #334155;
+  /* Primary Palette — warm neutrals */
+  --stone-950: #0C0A09;
+  --stone-900: #1C1917;
+  --stone-800: #292524;
+  --stone-700: #44403C;
+  --stone-600: #57534E;
+  --stone-500: #78716C;
+  --stone-400: #A8A29E;
+  --stone-300: #D6D3D1;
+  --stone-200: #E7E5E4;
+  --stone-100: #F5F5F4;
+  --stone-50: #FAFAF9;
+
+  /* Accent — warm amber */
+  --amber-600: #D97706;
+  --amber-500: #F59E0B;
+  --amber-400: #FBBF24;
+  --amber-100: #FEF3C7;
+
+  /* Functional */
+  --emerald-600: #059669;
+  --emerald-500: #10B981;
+  --emerald-400: #34D399;
+  --blue-600: #2563EB;
+  --blue-500: #3B82F6;
+  --red-600: #DC2626;
+  --red-500: #EF4444;
+  --violet-600: #7C3AED;
+
+  /* Spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+  --shadow-glow-amber: 0 0 40px rgba(217,119,6,0.15);
 }
 
+/* ─── Global Reset ─── */
 * {
   margin: 0;
   padding: 0;
@@ -20,83 +55,462 @@
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #0F172A;
-  color: #F1F5F9;
+  background-color: var(--stone-900);
+  color: var(--stone-100);
+  line-height: 1.6;
 }
 
-/* Scrollbar styling */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'DM Sans', sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Scrollbar ─── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #1E293B;
+  background: var(--stone-800);
 }
 ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: var(--stone-600);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748B;
+  background: var(--stone-500);
 }
 
-/* Glass effect utility */
+/* ─── Selection ─── */
+::selection {
+  background: rgba(217,119,6,0.25);
+  color: var(--stone-50);
+}
+
+/* ─── Focus Styles ─── */
+:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 2px;
+}
+
+/* ─── Glass Effect ─── */
 .glass {
-  background: rgba(30, 41, 59, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: rgba(41, 37, 36, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 162, 158, 0.08);
 }
 
-/* Gradient text */
+.glass-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ─── Premium Card ─── */
+.premium-card {
+  background: var(--stone-800);
+  border: 1px solid rgba(168, 162, 158, 0.08);
+  border-radius: var(--radius-xl);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  border-color: rgba(168, 162, 158, 0.15);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ─── Gradient Text ─── */
 .gradient-text {
-  background: linear-gradient(135deg, #7C3AED, #EC4899, #F59E0B);
+  background: linear-gradient(135deg, var(--amber-400), var(--amber-600));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.gradient-text-hero {
+  background: linear-gradient(135deg, var(--stone-50) 0%, var(--stone-300) 50%, var(--amber-400) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(124, 58, 237, 0.6);
-  }
+/* ─── Buttons ─── */
+.btn-primary {
+  background: var(--amber-600);
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover {
+  background: #B45309;
+  box-shadow: var(--shadow-glow-amber);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--stone-300);
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--stone-700);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+.btn-secondary:hover {
+  background: var(--stone-800);
+  border-color: var(--stone-600);
+  color: var(--stone-100);
+}
+
+/* ─── Input Styles ─── */
+.input-premium {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--stone-800);
+  border: 1px solid var(--stone-700);
+  border-radius: var(--radius-md);
+  color: var(--stone-100);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s ease;
+}
+.input-premium::placeholder {
+  color: var(--stone-500);
+}
+.input-premium:focus {
+  outline: none;
+  border-color: var(--amber-600);
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.15);
+}
+
+/* ─── Animations ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .animate-fade-in-up {
   animation: fadeInUp 0.5s ease-out;
 }
 
-.pulse-glow {
-  animation: pulse-glow 2s infinite;
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
 }
 
-/* Customer menu page — light theme override */
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ─── Status Indicators ─── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot-new { background: #EAB308; box-shadow: 0 0 8px rgba(234,179,8,0.4); }
+.status-dot-preparing { background: #3B82F6; box-shadow: 0 0 8px rgba(59,130,246,0.4); }
+.status-dot-ready { background: #10B981; box-shadow: 0 0 8px rgba(16,185,129,0.4); }
+.status-dot-completed { background: #78716C; }
+
+/* ─── Customer Theme (Light) ─── */
 .customer-theme {
-  background-color: #FAFAFA;
-  color: #1F2937;
+  background-color: var(--stone-50);
+  color: var(--stone-900);
 }
 
 .customer-theme ::-webkit-scrollbar-track {
-  background: #F3F4F6;
+  background: var(--stone-100);
+}
+.customer-theme ::-webkit-scrollbar-thumb {
+  background: var(--stone-300);
 }
 
-.customer-theme ::-webkit-scrollbar-thumb {
-  background: #D1D5DB;
+/* ─── No Scrollbar (for horizontal scroll navs) ─── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─── Premium Sidebar ─── */
+.sidebar {
+  background: var(--stone-950);
+  border-right: 1px solid rgba(168, 162, 158, 0.06);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  color: var(--stone-400);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.sidebar-item:hover {
+  background: var(--stone-800);
+  color: var(--stone-100);
+}
+
+.sidebar-item-active {
+  background: rgba(217,119,6,0.1);
+  color: var(--amber-500);
+  border-color: rgba(217,119,6,0.2);
+}
+
+/* ─── Divider ─── */
+.divider {
+  height: 1px;
+  background: rgba(168, 162, 158, 0.08);
+  margin: 16px 0;
+}
+
+/* ─── Accessibility: Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Accessibility: Skip to Content ─── */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 12px 24px;
+  background: var(--amber-600);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 0 0 var(--radius-md) 0;
+  text-decoration: none;
+}
+.skip-to-content:focus {
+  left: 0;
+  top: 0;
+}
+
+/* ─── Accessibility: High Contrast Mode ─── */
+@media (forced-colors: active) {
+  .btn-primary, .btn-secondary {
+    border: 2px solid ButtonText;
+  }
+  .premium-card {
+    border: 1px solid CanvasText;
+  }
+  .input-premium {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ─── Accessibility: Focus Enhancement ─── */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Print Styles ─── */
+@media print {
+  .sidebar, nav, footer { display: none !important; }
+  body { background: white; color: black; }
+  .premium-card { border: 1px solid #ccc; box-shadow: none; }
+}
+
+/* ─── Safe Area Insets (iPhone notch / Dynamic Island) ─── */
+html {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ─── Fullscreen & Base Layout ─── */
+html, body, #root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  /* DO NOT set font-size on html — it breaks Tailwind's rem calculations */
+}
+
+/* ─── Ensure all content is properly centered ─── */
+#root {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ─── Mobile-First Responsive ─── */
+
+/* Small phones (≤ 380px) — iPhone SE, Galaxy S */
+@media (max-width: 380px) {
+  .btn-primary, .btn-secondary {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .input-premium {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .premium-card {
+    border-radius: var(--radius-md);
+  }
+
+  .sidebar-item {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Large Desktop / TV (≥ 1920px) — scale up for readability */
+@media (min-width: 1920px) {
+  .premium-card {
+    border-radius: var(--radius-2xl);
+  }
+
+  .sidebar {
+    width: 280px;
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 14px 32px;
+    font-size: 16px;
+    border-radius: var(--radius-xl);
+  }
+
+  .input-premium {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+}
+
+/* Ultra-wide / 4K TV (≥ 2560px) */
+@media (min-width: 2560px) {
+  .sidebar {
+    width: 320px;
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 16px 40px;
+    font-size: 18px;
+  }
+
+  .input-premium {
+    padding: 16px 24px;
+    font-size: 18px;
+  }
+}
+
+/* ─── Touch-Friendly Tap Targets ─── */
+@media (pointer: coarse) {
+  .sidebar-item {
+    padding: 12px 16px;
+  }
+
+  .input-premium {
+    padding: 14px 16px;
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}
+
+/* ─── Mobile Landscape ─── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .min-h-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* ─── Customer Theme — Mobile-Optimized ─── */
+.customer-theme {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* ─── Responsive Image Handling ─── */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ─── Mobile Bottom Nav Safe Area ─── */
+.fixed.bottom-0,
+.fixed.bottom-4 {
+  padding-bottom: env(safe-area-inset-bottom);
 }

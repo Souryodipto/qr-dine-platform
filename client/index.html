@@ -3,14 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="QR Dine — Scan, Order, Pay. No app needed." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+
+    <!-- SEO Meta Tags -->
+    <title>QR Dine — Restaurant Ordering Platform</title>
+    <meta name="description" content="QR Dine — The modern ordering platform for cafés and restaurants. QR-based menus, real-time orders, and seamless payments." />
+    <meta name="keywords" content="restaurant ordering, QR menu, café platform, digital menu, online ordering, restaurant management" />
+    <meta name="author" content="QR Dine" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://qrdine.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qrdine.com/" />
+    <meta property="og:title" content="QR Dine — Restaurant Ordering Platform" />
+    <meta property="og:description" content="Empower your café or restaurant with QR-based ordering, real-time dashboards, and seamless payments." />
+    <meta property="og:site_name" content="QR Dine" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QR Dine — Restaurant Ordering Platform" />
+    <meta name="twitter:description" content="The modern ordering platform for cafés and restaurants. QR-based menus, real-time orders, seamless payments." />
+
+    <!-- Theme & PWA -->
+    <meta name="theme-color" content="#1C1917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "QR Dine",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Modern QR-based restaurant ordering platform with real-time dashboards, menu management, and seamless payments.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "description": "Free Starter plan available"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "QR Dine",
+        "url": "https://qrdine.com"
+      }
+    }
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <title>QR Dine</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body>
+    <noscript>
+      <div style="padding:2rem;text-align:center;font-family:sans-serif;background:#1C1917;color:#F5F5F4;min-height:100vh;display:flex;align-items:center;justify-content:center">
+        <div>
+          <h1 style="font-size:1.5rem;margin-bottom:1rem">JavaScript Required</h1>
+          <p>QR Dine requires JavaScript to run. Please enable JavaScript in your browser settings.</p>
+        </div>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

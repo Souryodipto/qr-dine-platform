@@ -8,14 +8,14 @@ const LoadingSpinner = ({ size = 'md', text = '' }) => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-8">
+    <div className="flex flex-col items-center justify-center gap-3 py-12">
       <motion.div
-        className={`${sizes[size]} border-3 border-violet-500/30 border-t-violet-500 rounded-full`}
+        className={`${sizes[size]} border-amber-500/30 border-t-amber-500 rounded-full`}
         animate={{ rotate: 360 }}
         transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-        style={{ borderWidth: '3px' }}
+        style={{ borderWidth: '3px', borderStyle: 'solid' }}
       />
-      {text && <p className="text-sm text-slate-400">{text}</p>}
+      {text && <p className="text-sm text-stone-400">{text}</p>}
     </div>
   );
 };

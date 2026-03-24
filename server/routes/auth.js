@@ -2,9 +2,10 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
+const slugify = require('slugify');
 const Admin = require('../models/Admin');
 const Restaurant = require('../models/Restaurant');
-const { loginLimiter } = require('../middleware/rateLimiter');
+const { loginLimiter, registerLimiter } = require('../middleware/rateLimiter');
 
 // Super Admin Login
 // POST /api/auth/admin/login
@@ -110,6 +111,65 @@ router.post('/restaurant/login', loginLimiter, async (req, res) => {
   } catch (error) {
     console.error('Restaurant login error:', error);
     res.status(500).json({ message: 'Server error during login.' });
+  }
+});
+
+// Restaurant Self-Registration
+// POST /api/auth/restaurant/register
+router.post('/restaurant/register', registerLimiter, async (req, res) => {
+  try {
+    const { name, ownerName, email, password, phone, city, cuisineTags } = req.body;
+
+    if (!name || !ownerName || !email || !password) {
+      return res.status(400).json({ message: 'Name, owner name, email, and password are required.' });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters.' });
+    }
+
+    // Check if email already exists
+    const existing = await Restaurant.findOne({ email: email.toLowerCase() });
+    if (existing) {
+      return res.status(409).json({ message: 'A restaurant with this email already exists.' });
+    }
+
+    // Generate unique slug
+    let slug = slugify(name, { lower: true, strict: true });
+    const slugExists = await Restaurant.findOne({ slug });
+    if (slugExists) {
+      slug = `${slug}-${Date.now().toString(36)}`;
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    const restaurant = await Restaurant.create({
+      name,
+      ownerName,
+      email: email.toLowerCase(),
+      passwordHash,
+      slug,
+      phone: phone || '',
+      city: city || '',
+      cuisineTags: cuisineTags || [],
+      isActive: true
+    });
+
+    res.status(201).json({
+      message: 'Restaurant registered successfully!',
+      credentials: {
+        email: restaurant.email,
+        password: password
+      },
+      restaurant: {
+        id: restaurant._id,
+        name: restaurant.name,
+        slug: restaurant.slug
+      }
+    });
+  } catch (error) {
+    console.error('Restaurant registration error:', error);
+    res.status(500).json({ message: 'Server error during registration.' });
   }
 });
 

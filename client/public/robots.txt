@@ -1,0 +1,13 @@
+# QR Dine — robots.txt
+User-agent: *
+Allow: /
+Allow: /restaurant/login
+Allow: /restaurant/register
+
+# Block authenticated dashboard routes from indexing
+Disallow: /admin/*
+Disallow: /restaurant/dashboard
+Disallow: /order-confirmation
+
+# Sitemap
+Sitemap: https://qrdine.com/sitemap.xml

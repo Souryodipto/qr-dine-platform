@@ -16,7 +16,7 @@ const ProtectedRoute = ({ children, role }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900">
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#0C0A09' }}>
         <LoadingSpinner size="lg" text="Authenticating..." />
       </div>
     );

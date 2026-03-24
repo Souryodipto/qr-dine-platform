@@ -1,6 +1,8 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { io } from 'socket.io-client';
 
+const isDev = typeof import.meta !== 'undefined' && import.meta.env?.DEV;
+
 export const useSocket = (restaurantId) => {
   const socketRef = useRef(null);
 
@@ -13,12 +15,16 @@ export const useSocket = (restaurantId) => {
     });
 
     socketRef.current.on('connect', () => {
-      console.log('🔌 Socket connected');
+      if (isDev) console.log('Socket connected');
       socketRef.current.emit('join-restaurant', restaurantId);
     });
 
     socketRef.current.on('disconnect', () => {
-      console.log('🔌 Socket disconnected');
+      if (isDev) console.log('Socket disconnected');
+    });
+
+    socketRef.current.on('connect_error', (err) => {
+      if (isDev) console.warn('Socket connection error:', err.message);
     });
 
     return () => {

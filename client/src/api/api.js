@@ -1,10 +1,60 @@
 import axios from 'axios';
+import toast from 'react-hot-toast';
 
 const api = axios.create({
   baseURL: '/api',
   withCredentials: true,
+  timeout: 15000, // 15 second timeout
   headers: { 'Content-Type': 'application/json' }
 });
+
+// ─── Response Interceptor ───
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    // Network error (no response)
+    if (!error.response) {
+      if (error.code === 'ECONNABORTED') {
+        toast.error('Request timed out. Please try again.');
+      } else {
+        toast.error('Network error. Please check your connection.');
+      }
+      return Promise.reject(error);
+    }
+
+    const { status, data } = error.response;
+
+    // Authentication errors — redirect to login
+    if (status === 401) {
+      const currentPath = window.location.pathname;
+      // Don't redirect if already on a login/public page
+      if (!currentPath.includes('/login') && !currentPath.includes('/register') && currentPath !== '/' && !currentPath.includes('/menu/')) {
+        toast.error(data?.message || 'Session expired. Please log in again.');
+        // Determine correct login page
+        const loginPath = currentPath.startsWith('/admin') ? '/admin/login' : '/restaurant/login';
+        setTimeout(() => { window.location.href = loginPath; }, 1000);
+      }
+    }
+
+    // Rate limiting
+    if (status === 429) {
+      toast.error(data?.message || 'Too many requests. Please slow down.');
+    }
+
+    // Server errors
+    if (status >= 500) {
+      toast.error('Server error. Please try again later.');
+    }
+
+    return Promise.reject(error);
+  }
+);
+
+// ─── Request Interceptor ───
+api.interceptors.request.use(
+  (config) => config,
+  (error) => Promise.reject(error)
+);
 
 // Auth
 export const adminLogin = (data) => api.post('/auth/admin/login', data);
