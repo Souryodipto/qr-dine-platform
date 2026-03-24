@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-beige-50: #FFFDF8;
+  --color-beige-100: #F3EFE6;
+  --color-beige-200: #E6DDC4;
+  --color-brand-brown: #3A2D23;
+  --color-brand-orange: #C6702A;
+  --color-brand-orange-hover: #AB5E20;
+}
+
+body {
+  background-color: var(--color-beige-50);
+  color: var(--color-brand-brown);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, .heading-font {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Hide scrollbar for horizonal lists */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Hide number input arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+  appearance: textfield;
+}
+
