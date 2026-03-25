@@ -98,7 +98,7 @@ const orderSchema = new mongoose.Schema({
   },
   paymentMethod: {
     type: String,
-    enum: ['card', 'upi', 'netbanking', 'wallet', 'mock'],
+    enum: ['card', 'upi', 'netbanking', 'wallet', 'mock', 'counter'],
     default: 'card'
   },
   orderStatus: {

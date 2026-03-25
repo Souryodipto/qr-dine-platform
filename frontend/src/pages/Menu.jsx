@@ -1,9 +1,8 @@
-import { useEffect, useState, useContext } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { ShoppingCart, Plus, Minus, ArrowLeft, Percent, CheckCircle, MapPin, Phone, Search, Flame, Star } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AuthContext } from '../context/AuthContext';
 import LoginModal from '../components/LoginModal';
 import Navbar from '../components/Navbar';
 
@@ -13,7 +12,7 @@ export default function Menu() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [cart, setCart] = useState([]);
-  const { user: session } = useContext(AuthContext);
+  const [session, setSession] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [orderType, setOrderType] = useState('Dine-In'); // 'Pickup' or 'Dine-In'
@@ -49,7 +48,15 @@ export default function Menu() {
       setTableNo(tableFromUrl);
       setOrderType('Dine-In');
     }
-    // session is now handled by AuthContext
+    const storedSession = sessionStorage.getItem('customerSession') || localStorage.getItem('customerSession');
+    if (storedSession) {
+      try {
+        setSession(JSON.parse(storedSession));
+      } catch (e) {
+        sessionStorage.removeItem('customerSession');
+        localStorage.removeItem('customerSession');
+      }
+    }
 
     const fetchMenuData = async () => {
       try {
@@ -138,11 +145,17 @@ export default function Menu() {
     }
 
     try {
-      const { subtotal } = calculateAmounts();
-      
+      // Always use the real ObjectId from the loaded restaurant state
+      const resolvedRestaurantId = restaurant?._id?.toString();
+      if (!resolvedRestaurantId) {
+        alert("Restaurant information not loaded. Please refresh the page.");
+        return;
+      }
+
       const orderData = {
-        restaurantId: restaurantId || restaurant?._id,
+        restaurantId: resolvedRestaurantId,
         customerId: session.user?.id || session.id,
+        sessionId: session.sessionId || session.token,
         customerName: session.user?.name || session.name,
         customerPhone: session.user?.phone || session.phone,
         customerEmail: session.user?.email || session.email || '',
@@ -152,11 +165,12 @@ export default function Menu() {
           quantity: i.qty,
           unitPrice: i.price
         })),
-        orderType: orderType,
         tableNumber: orderType === 'Dine-In' ? parseInt(tableNo) : null,
+        orderType,
         specialInstructions: ''
       };
 
+      // Use the no-payment endpoint — bypasses Stripe entirely
       const res = await axios.post('/api/public/place-order', orderData);
       
       if (res.data.success) {
@@ -475,7 +489,11 @@ export default function Menu() {
       <LoginModal 
         isOpen={isLoginModalOpen} 
         onClose={() => setIsLoginModalOpen(false)} 
-        onSuccess={() => { setIsLoginModalOpen(false); }} 
+        onSuccess={(ses) => {
+          // ses is the full session object: { user: { id, name, phone, email, ... }, sessionId, ... }
+          setSession(ses);
+          setIsLoginModalOpen(false);
+        }} 
       />
     </div>
   );

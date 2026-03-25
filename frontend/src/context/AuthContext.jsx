@@ -43,7 +43,7 @@ export function AuthProvider({ children }) {
     } else {
       localStorage.setItem('customerSession', JSON.stringify(sessionData));
     }
-    setUser({ ...sessionData.user, sessionId: sessionData.sessionId || sessionData.token });
+    setUser(sessionData.user);
   };
 
   const logout = async () => {

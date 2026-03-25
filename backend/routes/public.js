@@ -4,6 +4,7 @@ const Restaurant = require('../models/Restaurant');
 const Category = require('../models/Category');
 const MenuItem = require('../models/MenuItem');
 const Table = require('../models/Table');
+const Order = require('../models/Order');
 
 // GET /api/public/menu/:slug — Get full menu for a restaurant
 router.get('/menu/:slug', async (req, res) => {
@@ -125,7 +126,7 @@ router.get('/orders/session/:sessionId', async (req, res) => {
   }
 });
 
-// POST /api/public/place-order — Place order without payment (publc)
+// POST /api/public/place-order — Place order without payment (public)
 router.post('/place-order', async (req, res) => {
   try {
     const { restaurantId, items, customerName, customerEmail, customerPhone, tableNumber, specialInstructions, customerId, orderType } = req.body;
@@ -135,12 +136,20 @@ router.post('/place-order', async (req, res) => {
     }
 
     const { emitNewOrder } = require('../services/socketService');
+    const { sendReceiptEmail } = require('../services/emailService');
+    const mongoose = require('mongoose');
 
     // Use tenantId if present (from subdomain) or restaurantId from body
     const finalRestaurantId = restaurantId || req.tenantId;
     if (!finalRestaurantId) return res.status(400).json({ message: 'Restaurant ID is required.' });
 
-    const restaurant = await Restaurant.findById(finalRestaurantId);
+    // Safe lookup: use findById only if it's a valid ObjectId, otherwise fall back to slug
+    let restaurant;
+    if (mongoose.Types.ObjectId.isValid(finalRestaurantId)) {
+      restaurant = await Restaurant.findById(finalRestaurantId);
+    } else {
+      restaurant = await Restaurant.findOne({ slug: finalRestaurantId, isDeleted: false });
+    }
     if (!restaurant) return res.status(404).json({ message: 'Restaurant not found.' });
 
     // Calculate totals and enrich items
@@ -151,7 +160,7 @@ router.post('/place-order', async (req, res) => {
     // Create order marked as paid (or 'pending' based on business logic, 
     // but the user wants "all without payment" so we bypass any payment requirement)
     const order = await Order.create({
-      restaurantId: finalRestaurantId,
+      restaurantId: restaurant._id,
       customerId,
       customerName,
       customerPhone,
@@ -174,7 +183,14 @@ router.post('/place-order', async (req, res) => {
     });
 
     // Notify restaurant via socket
-    emitNewOrder(finalRestaurantId.toString(), order);
+    emitNewOrder(restaurant._id.toString(), order);
+
+    // Send receipt email
+    sendReceiptEmail(order, restaurant).then(result => {
+      if (result.success) {
+        Order.findByIdAndUpdate(order._id, { receiptSent: true }).exec();
+      }
+    });
 
     res.status(201).json({ success: true, order });
   } catch (error) {
